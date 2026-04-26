@@ -1,0 +1,40 @@
+# Inventory & Sales MS — application configuration
+# For production, prefer MONGO_URI via environment variable.
+
+flask:
+  secret_key: "change-this-to-a-long-random-secret-in-production"
+  debug: true
+
+mongodb:
+  # --- Auth (Atlas: Database Access → your DB user) ---
+  # "bad auth" means wrong password or password not URL-encoded in a single URI string.
+  # Recommended: set user, password, and cluster_host below (password is encoded automatically).
+  user: "ibrahimmithai9_db_user"
+  password: "L32ZovjPYKkYAxVQ"
+  cluster_host: "ibrahim.hu004ry.mongodb.net"
+  app_name: "Ibrahim"
+  database_name: "garment_inventory"
+
+  # Optional: full URI instead of user/password/cluster_host (use one approach).
+  # If you use uri, you must URL-encode special characters in the password yourself,
+  # or keep password above and use placeholders in uri:
+  # uri: "mongodb+srv://ibrahimmithai9_db_user:<db_password>@ibrahim.hu004ry.mongodb.net/?retryWrites=true&w=majority&appName=Ibrahim"
+  # uri: null
+
+  # TLS: PyMongo on Windows often breaks Atlas handshakes when using PyOpenSSL.
+  use_pyopenssl: false
+
+app:
+  items_per_page: 12
+  low_stock_default: 5
+  currency_symbol: "PKR"
+  currency_code: "PKR"
+
+security:
+  session_cookie_secure: false
+  remember_cookie_days: 7
+
+seed_admin:
+  username: "admin"
+  password: "Admin123@"
+  full_name: "System Administrator"

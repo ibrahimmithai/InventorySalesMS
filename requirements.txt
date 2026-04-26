@@ -1,0 +1,9 @@
+Flask
+Flask-Login
+Flask-WTF
+WTForms
+pymongo[srv]
+certifi
+PyYAML
+Werkzeug
+email-validator
